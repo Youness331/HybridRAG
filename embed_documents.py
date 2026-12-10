@@ -12,6 +12,8 @@ from embedding_model import DEFAULT_MODEL_NAME, load_embedding_model
 WORKSPACE_ROOT = Path(__file__).resolve().parent
 DEFAULT_DOCUMENTS_DIR = WORKSPACE_ROOT / "nexacore_dataset" / "documents"
 DEFAULT_OUTPUT = WORKSPACE_ROOT / "nexacore_dataset" / "embeddings" / "chunks.jsonl"
+REFERENCE_DATA_DIR = WORKSPACE_ROOT / "nexacore_dataset" / "reference_data"
+MANIFEST_PATH = WORKSPACE_ROOT / "nexacore_dataset" / "dataset_manifest.json"
 REQUIRED_METADATA_FIELDS = {
     "document_id",
     "title",
@@ -25,6 +27,13 @@ REQUIRED_METADATA_FIELDS = {
     "confidentiality",
     "tags",
     "related_documents",
+}
+REFERENCE_METADATA = {
+    "document_type": "technical_documentation",
+    "created_at": "2026-01-01",
+    "updated_at": "2026-01-01",
+    "confidentiality": "internal",
+    "related_documents": [],
 }
 
 
@@ -50,6 +59,144 @@ def parse_document(path: Path) -> tuple[dict[str, Any], str]:
     if not document_body:
         raise ValueError(f"{path} has an empty document body")
     return metadata, document_body
+
+
+def load_reference_documents() -> list[tuple[dict[str, Any], str]]:
+    """Convert authoritative JSON reference data into retrievable records."""
+    references: list[tuple[dict[str, Any], str]] = []
+
+    def add_reference(
+        document_id: str,
+        title: str,
+        entity_type: str,
+        department: str,
+        text: str,
+        **metadata_values: Any,
+    ) -> None:
+        metadata = {
+            **REFERENCE_METADATA,
+            "document_id": document_id,
+            "title": title,
+            "department": department,
+            "project_id": None,
+            "client_id": None,
+            "author": "NexaCore Reference Data",
+            "tags": ["reference_data", entity_type],
+            "entity_type": entity_type,
+            **metadata_values,
+        }
+        references.append((metadata, text))
+
+    for source_file, entity_type, id_field, title_field, render in (
+        (
+            "employees.json",
+            "employee",
+            "employee_id",
+            "name",
+            lambda item: (
+                f"Employee profile: {item['name']} ({item['employee_id']}). "
+                f"Job title: {item['title']}. Department: {item['department']}."
+            ),
+        ),
+        (
+            "projects.json",
+            "project",
+            "project_id",
+            "name",
+            lambda item: (
+                f"Project profile: {item['name']} ({item['project_id']}). "
+                f"Client ID: {item['client_id'] or 'none'}; "
+                f"approved budget: MAD {item['budget_mad']:,}; "
+                f"status: {item['status']}; "
+                f"technology stack: {item['technology']}."
+            ),
+        ),
+        (
+            "clients.json",
+            "client",
+            "client_id",
+            "name",
+            lambda item: (
+                f"Client profile: {item['name']} ({item['client_id']}). "
+                f"Sector: {item['sector']}. Country: {item['country']}."
+            ),
+        ),
+    ):
+        source_path = REFERENCE_DATA_DIR / source_file
+        if not source_path.is_file():
+            raise FileNotFoundError(f"Reference data not found: {source_path}")
+        items = json.loads(source_path.read_text(encoding="utf-8"))
+        if not isinstance(items, list):
+            raise ValueError(f"{source_path} must contain a JSON list")
+        for item in items:
+            entity_id = item.get(id_field)
+            name = item.get(title_field)
+            if not isinstance(entity_id, str) or not isinstance(name, str):
+                raise ValueError(f"Invalid {entity_type} record in {source_path}")
+            entity_metadata = {id_field: entity_id}
+            if entity_type == "project":
+                entity_metadata.update(
+                    project_id=entity_id,
+                    client_id=item.get("client_id"),
+                )
+            elif entity_type == "client":
+                entity_metadata["client_id"] = entity_id
+            reference_prefix = {
+                "employee": "REF-EMPL",
+                "project": "REF-PROJ",
+                "client": "REF-CLIE",
+            }[entity_type]
+            add_reference(
+                f"{reference_prefix}-{entity_id}",
+                f"{name} ({entity_id})",
+                entity_type,
+                item.get("department", "Management"),
+                render(item),
+                **entity_metadata,
+            )
+
+    company_path = REFERENCE_DATA_DIR / "company.json"
+    if not company_path.is_file():
+        raise FileNotFoundError(f"Company reference data not found: {company_path}")
+    company = json.loads(company_path.read_text(encoding="utf-8"))
+    departments = ", ".join(company["departments"])
+    add_reference(
+        "REF-ORG-NEXACORE",
+        "NexaCore Technologies Company Profile",
+        "company",
+        "Management",
+        (
+            f"{company['name']} is a fictional B2B software development, IT consulting, "
+            f"and digital transformation company headquartered in {company['headquarters']}. "
+            f"It has approximately {company['employee_count']} employees. "
+            f"Departments: {departments}."
+        ),
+    )
+
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    date_range = manifest["date_range"]
+    add_reference(
+        "REF-DATASET-CATALOG",
+        "NexaCore Dataset Catalog and Source-of-Truth Guide",
+        "dataset_catalog",
+        "Operations",
+        (
+            f"The NexaCore synthetic dataset contains {manifest['total_document_count']} "
+            f"Markdown documents dated {date_range['earliest']} through "
+            f"{date_range['latest']}. Document IDs use the format "
+            "DOC-[three-letter department code]-[four-digit serial], for example "
+            "DOC-IT-0042. Employee IDs use EMP- followed by three digits, for example "
+            "EMP-001. The employees.json reference is the source of truth for "
+            "employee IDs, names, job titles, and departments. projects.json is the "
+            "source of truth for project IDs, client associations, budgets, status, "
+            "and technology stacks. clients.json is the source of truth for client IDs "
+            "and profiles. Markdown documents provide policies, procedures, incident "
+            "records, and other operational context."
+        ),
+        created_at=date_range["earliest"],
+        updated_at=date_range["latest"],
+    )
+    return references
 
 
 def chunk_text(
@@ -148,11 +295,13 @@ def build_embeddings(
     passages: list[str] = []
     seen_document_ids: set[str] = set()
 
-    for document_path in document_paths:
-        metadata, body = parse_document(document_path)
+    source_documents = [parse_document(document_path) for document_path in document_paths]
+    source_documents.extend(load_reference_documents())
+
+    for metadata, body in source_documents:
         document_id = metadata["document_id"]
         if not isinstance(document_id, str) or not document_id.strip():
-            raise ValueError(f"{document_path} has an invalid document_id")
+            raise ValueError("A source record has an invalid document_id")
         if document_id in seen_document_ids:
             raise ValueError(f"Duplicate document_id found: {document_id}")
         seen_document_ids.add(document_id)
@@ -165,7 +314,7 @@ def build_embeddings(
             overlap_tokens,
         )
         if not chunks:
-            raise ValueError(f"{document_path} produced no text chunks")
+            raise ValueError(f"{document_id} produced no text chunks")
 
         for chunk_index, chunk in enumerate(chunks, start=1):
             records.append(
@@ -179,7 +328,7 @@ def build_embeddings(
             )
             passages.append(chunk)
 
-    embeddings = model.encode(
+    embeddings = model.encode_document(
         passages,
         batch_size=batch_size,
         convert_to_numpy=True,

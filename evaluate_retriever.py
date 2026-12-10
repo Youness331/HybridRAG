@@ -10,9 +10,14 @@ from embedding_model import encode_queries, load_embedding_model
 from retriever import DEFAULT_EMBEDDINGS, VectorRetriever
 
 WORKSPACE_ROOT = Path(__file__).resolve().parent
-DEFAULT_QUESTIONS = WORKSPACE_ROOT / "nexacore_dataset" / "evaluation" / "questions.json"
+DEFAULT_QUESTIONS = (
+    WORKSPACE_ROOT / "nexacore_dataset" / "evaluation" / "questions_grounded.json"
+)
 DEFAULT_OUTPUT = (
-    WORKSPACE_ROOT / "nexacore_dataset" / "evaluation" / "retrieval_metrics.json"
+    WORKSPACE_ROOT
+    / "nexacore_dataset"
+    / "evaluation"
+    / "retrieval_metrics_grounded.json"
 )
 
 
@@ -33,6 +38,8 @@ def evaluate(
     query_embeddings: list[Any],
     top_k: int,
     method: str,
+    apply_metadata_filters: bool = True,
+    use_query_routing: bool = True,
 ) -> dict[str, Any]:
     if len(questions) != len(query_embeddings):
         raise ValueError("Each evaluation question must have one query embedding")
@@ -62,7 +69,7 @@ def evaluate(
                 f"{question_id} references unknown documents: {sorted(unknown_ids)}"
             )
 
-        filters = question.get("required_metadata_filters", [])
+        filters = question.get("required_metadata_filters", []) if apply_metadata_filters else []
         if not isinstance(filters, list):
             raise ValueError(f"{question_id} required_metadata_filters must be a list")
         eligible_ids = retriever.matching_document_ids(filters)
@@ -86,6 +93,7 @@ def evaluate(
             filters=filters,
             query_text=question["question"],
             method=method,
+            use_query_routing=use_query_routing,
         )
         retrieved_ids = [result.document_id for result in results]
         metrics = calculate_metrics(retrieved_ids, set(expected_ids), top_k)
@@ -111,6 +119,8 @@ def evaluate(
         "model": retriever.model_name,
         "retrieval_method": method,
         "top_k": top_k,
+        "metadata_filters_applied": apply_metadata_filters,
+        "query_intent_routing": use_query_routing,
         "metric_definition": {
             "precision_at_k": "relevant retrieved documents divided by k",
             "recall_at_k": "relevant retrieved documents divided by relevant gold documents",
@@ -168,28 +178,45 @@ def main() -> None:
         model,
         query_texts,
         batch_size=args.batch_size,
+        model_name=retriever.model_name,
     )
-    reports = {
-        method: evaluate(
-            retriever,
-            questions,
-            query_embeddings,
-            args.top_k,
-            method,
-        )
-        for method in ("dense", "keyword", "hybrid")
-    }
+    k_values = sorted({1, min(3, args.top_k), args.top_k})
+    evaluations: dict[str, Any] = {}
+    for mode, apply_filters, route_queries in (
+        ("metadata_filtered", True, True),
+        ("unfiltered_routed", False, True),
+        ("unfiltered_raw", False, False),
+    ):
+        evaluations[mode] = {}
+        for k in k_values:
+            reports = {
+                method: evaluate(
+                    retriever,
+                    questions,
+                    query_embeddings,
+                    k,
+                    method,
+                    apply_metadata_filters=apply_filters,
+                    use_query_routing=route_queries,
+                )
+                for method in ("dense", "keyword", "hybrid")
+            }
+            evaluations[mode][str(k)] = {
+                "best_by_precision_at_k": max(
+                    reports,
+                    key=lambda method: reports[method]["precision_at_k"],
+                ),
+                "best_by_recall_at_k": max(
+                    reports,
+                    key=lambda method: reports[method]["recall_at_k"],
+                ),
+                "methods": reports,
+            }
     report = {
-        "top_k": args.top_k,
-        "best_by_precision_at_k": max(
-            reports,
-            key=lambda method: reports[method]["precision_at_k"],
-        ),
-        "best_by_recall_at_k": max(
-            reports,
-            key=lambda method: reports[method]["recall_at_k"],
-        ),
-        "methods": reports,
+        "question_set": str(args.questions),
+        "model": retriever.model_name,
+        "question_count": len(questions),
+        "evaluations": evaluations,
     }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -197,17 +224,17 @@ def main() -> None:
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(
-        f"Evaluated {reports['hybrid']['evaluated_question_count']}/"
-        f"{reports['hybrid']['question_count']} questions; skipped "
-        f"{reports['hybrid']['skipped_question_count']} inconsistent labels."
-    )
-    for method, method_report in reports.items():
-        print(
-            f"{method.capitalize()} Precision@{args.top_k}: "
-            f"{method_report['precision_at_k']:.4f}; "
-            f"Recall@{args.top_k}: {method_report['recall_at_k']:.4f}"
-        )
+    for mode, mode_reports in evaluations.items():
+        for k, benchmark in mode_reports.items():
+            print(f"{mode.replace('_', ' ').title()} at k={k}:")
+            for method, method_report in benchmark["methods"].items():
+                print(
+                    f"  {method.capitalize()} P@{k}: "
+                    f"{method_report['precision_at_k']:.4f}; "
+                    f"R@{k}: {method_report['recall_at_k']:.4f}; "
+                    f"valid={method_report['evaluated_question_count']}; "
+                    f"skipped={method_report['skipped_question_count']}"
+                )
     print(f"Detailed report: {args.output}")
 
 

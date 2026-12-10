@@ -29,6 +29,8 @@ SUPPORTED_METADATA_FIELDS = {
     "confidentiality",
     "tags",
     "related_documents",
+    "entity_type",
+    "employee_id",
 }
 YEAR_RANGE_PATTERN = re.compile(r"^(\d{4})-(\d{4})$")
 YEAR_PATTERN = re.compile(r"^\d{4}$")
@@ -99,6 +101,104 @@ def matches_filters(metadata: dict[str, Any], filters: Iterable[tuple[str, Any]]
     return True
 
 
+def preferred_entity_type(
+    query_text: str,
+    filters: Iterable[tuple[str, Any]],
+    project_names: Iterable[str] = (),
+) -> str | None:
+    """Prefer canonical reference records when query intent identifies an entity."""
+    filter_map = dict(filters)
+    if filter_map.get("entity_type") is not None:
+        return str(filter_map["entity_type"])
+    if filter_map.get("project_id") is not None:
+        return "project"
+    if filter_map.get("employee_id") is not None:
+        return "employee"
+    if filter_map.get("client_id") is not None:
+        return "project" if re.search(r"\bproject\b", query_text, re.IGNORECASE) else "client"
+    if re.search(r"\bno (?:external )?client\b|\bwithout a client\b", query_text, re.IGNORECASE):
+        return "project"
+    if re.search(r"\bPRJ-\d{4}-\d+\b", query_text, re.IGNORECASE):
+        return "project"
+    if re.search(r"\bEMP-\d+\b", query_text, re.IGNORECASE):
+        return "employee"
+    if re.search(r"\bCLI-\d+\b", query_text, re.IGNORECASE):
+        return "project" if re.search(r"\bproject\b", query_text, re.IGNORECASE) else "client"
+    if re.search(r"\b(headquartered|headquarters)\b", query_text, re.IGNORECASE):
+        return "company"
+    if re.search(
+        r"\b(source of truth|source is authoritative|dataset|date range)\b"
+        r"|\bformat\b.*\b(document|employee) (?:ids?|identifiers?)\b"
+        r"|\b(document|employee) (?:ids?|identifiers?)\b.*\bformat(?:ted)?\b",
+        query_text,
+        re.IGNORECASE,
+    ):
+        return "dataset_catalog"
+    if any(
+        re.search(re.escape(name), query_text, re.IGNORECASE)
+        for name in project_names
+        if name
+    ):
+        return "project"
+    if re.search(
+        r"\b(employee|who manages|who is the (?:cto|ceo)|chief technology officer|job title|employee id|"
+        r"leads the people|people department)\b",
+        query_text,
+        re.IGNORECASE,
+    ):
+        return "employee"
+    if re.search(
+        r"\b(project|budget|funding|technology|technologies|tech stack|"
+        r"platform|project status)\b",
+        query_text,
+        re.IGNORECASE,
+    ):
+        return "project"
+    return None
+
+
+def preferred_document_type(
+    query_text: str,
+    filters: Iterable[tuple[str, Any]],
+) -> str | None:
+    """Promote a document type explicitly requested by the query."""
+    filtered_type = dict(filters).get("document_type")
+    if isinstance(filtered_type, str):
+        return filtered_type
+    type_terms = (
+        (r"\binvoices?\b", "invoice"),
+        (r"\bincidents?\b", "incident_report"),
+        (r"\bpolicies\b|\bpolicy\b", "policy"),
+        (r"\bmeeting minutes\b|\bminutes\b", "meeting_minutes"),
+        (r"\bcontracts?\b", "contract"),
+        (r"\bproposals?\b", "proposal"),
+        (r"\bprocedures?\b", "procedure"),
+    )
+    for pattern, document_type in type_terms:
+        if re.search(pattern, query_text, re.IGNORECASE):
+            return document_type
+    return None
+
+
+def policy_version_rank(query_text: str, metadata: dict[str, Any]) -> int:
+    """Rank the requested current or superseded policy version appropriately."""
+    tags = {str(tag).lower() for tag in metadata.get("tags", [])}
+    asks_for_current = bool(
+        re.search(r"\b(current|newer|updated|latest)\b", query_text, re.IGNORECASE)
+    )
+    asks_for_old = bool(
+        re.search(r"\b(earlier|older|old|previous|superseded)\b", query_text, re.IGNORECASE)
+    )
+
+    if asks_for_current and asks_for_old:
+        return 0 if {"current", "superseded"} & tags else 1
+    if asks_for_current:
+        return 0 if "current" in tags else 1
+    if asks_for_old:
+        return 0 if "superseded" in tags else 1
+    return 1
+
+
 class VectorRetriever:
     """Loads normalized chunk vectors and returns the best chunk per document."""
 
@@ -165,10 +265,20 @@ class VectorRetriever:
                         str(record["text"]),
                         str(record["metadata"].get("title", "")),
                         str(record["document_id"]),
+                        " ".join(
+                            str(value)
+                            for key, value in record["metadata"].items()
+                            if key != "related_documents" and value is not None
+                        ),
                     ]
                 )
             )
             for record in records
+        ]
+        self.project_names = [
+            str(record["metadata"].get("title", "")).split(" (", 1)[0]
+            for record in records
+            if record["metadata"].get("entity_type") == "project"
         ]
 
     def matching_document_ids(self, filters: Iterable[str] = ()) -> set[str]:
@@ -240,7 +350,8 @@ class VectorRetriever:
         top_k: int = 5,
         filters: Iterable[str] = (),
         query_text: str | None = None,
-        method: str = "hybrid",
+        method: str = "keyword",
+        use_query_routing: bool = True,
     ) -> list[SearchResult]:
         if top_k <= 0:
             raise ValueError("top_k must be greater than zero")
@@ -250,10 +361,41 @@ class VectorRetriever:
             raise ValueError(f"query_text is required for {method} retrieval")
 
         parsed_filters = parse_metadata_filters(filters)
+        query = query_text or ""
+        preferred_type = (
+            preferred_entity_type(query, parsed_filters, self.project_names)
+            if use_query_routing
+            else None
+        )
+        preferred_doc_type = (
+            preferred_document_type(query, parsed_filters)
+            if use_query_routing
+            else None
+        )
+        exact_identifiers = (
+            re.findall(
+                r"\b(?:PRJ-\d{4}-\d+|EMP-\d+|CLI-\d+|INV-\d{4}-\d+|"
+                r"IT-INC-\d+|DOC-[A-Z]{3}-\d+)\b",
+                query,
+                re.IGNORECASE,
+            )
+            if use_query_routing
+            else []
+        )
         candidate_indexes = [
             index
             for index, record in enumerate(self.records)
             if matches_filters(record["metadata"], parsed_filters)
+            and not (
+                use_query_routing
+                and re.search(
+                    r"\bno (?:external )?client\b|\bwithout a client\b",
+                    query,
+                    re.IGNORECASE,
+                )
+                and record["metadata"].get("entity_type") == "project"
+                and record["metadata"].get("client_id") is not None
+            )
         ]
         dense_best_by_document: dict[str, SearchResult] = {}
         if method != "keyword":
@@ -287,7 +429,32 @@ class VectorRetriever:
 
         dense_ranked = sorted(
             dense_best_by_document.values(),
-            key=lambda result: (-result.score, result.document_id),
+            key=lambda result: (
+                0
+                if any(
+                    re.search(re.escape(identifier), result.text, re.IGNORECASE)
+                    or re.search(
+                        re.escape(identifier),
+                        str(result.metadata),
+                        re.IGNORECASE,
+                    )
+                    for identifier in exact_identifiers
+                )
+                else 1,
+                0
+                if preferred_type is not None
+                and result.metadata.get("entity_type") == preferred_type
+                else 1,
+                0
+                if preferred_doc_type is not None
+                and result.metadata.get("document_type") == preferred_doc_type
+                else 1,
+                policy_version_rank(query, result.metadata)
+                if use_query_routing
+                else 1,
+                -result.score,
+                result.document_id,
+            ),
         )
         if method == "dense":
             return dense_ranked[:top_k]
@@ -298,7 +465,32 @@ class VectorRetriever:
         )
         keyword_ranked = sorted(
             keyword_best_by_document.values(),
-            key=lambda result: (-result.score, result.document_id),
+            key=lambda result: (
+                0
+                if any(
+                    re.search(re.escape(identifier), result.text, re.IGNORECASE)
+                    or re.search(
+                        re.escape(identifier),
+                        str(result.metadata),
+                        re.IGNORECASE,
+                    )
+                    for identifier in exact_identifiers
+                )
+                else 1,
+                0
+                if preferred_type is not None
+                and result.metadata.get("entity_type") == preferred_type
+                else 1,
+                0
+                if preferred_doc_type is not None
+                and result.metadata.get("document_type") == preferred_doc_type
+                else 1,
+                policy_version_rank(query, result.metadata)
+                if use_query_routing
+                else 1,
+                -result.score,
+                result.document_id,
+            ),
         )
         if method == "keyword":
             return keyword_ranked[:top_k]
@@ -339,7 +531,32 @@ class VectorRetriever:
             )
         return sorted(
             fused_results,
-            key=lambda result: (-result.score, result.document_id),
+            key=lambda result: (
+                0
+                if any(
+                    re.search(re.escape(identifier), result.text, re.IGNORECASE)
+                    or re.search(
+                        re.escape(identifier),
+                        str(result.metadata),
+                        re.IGNORECASE,
+                    )
+                    for identifier in exact_identifiers
+                )
+                else 1,
+                0
+                if preferred_type is not None
+                and result.metadata.get("entity_type") == preferred_type
+                else 1,
+                0
+                if preferred_doc_type is not None
+                and result.metadata.get("document_type") == preferred_doc_type
+                else 1,
+                policy_version_rank(query, result.metadata)
+                if use_query_routing
+                else 1,
+                -result.score,
+                result.document_id,
+            ),
         )[:top_k]
 
 
@@ -348,7 +565,7 @@ def main() -> None:
     parser.add_argument("--query", required=True)
     parser.add_argument("--embeddings", type=Path, default=DEFAULT_EMBEDDINGS)
     parser.add_argument("--top-k", type=int, default=5)
-    parser.add_argument("--method", choices=("dense", "keyword", "hybrid"), default="hybrid")
+    parser.add_argument("--method", choices=("dense", "keyword", "hybrid"), default="keyword")
     parser.add_argument(
         "--filter",
         action="append",
@@ -366,7 +583,11 @@ def main() -> None:
             device=args.device,
             local_files_only=args.local_files_only,
         )
-        query_vector = encode_queries(model, [args.query])[0]
+        query_vector = encode_queries(
+            model,
+            [args.query],
+            model_name=retriever.model_name,
+        )[0]
     results = retriever.search(
         query_vector,
         top_k=args.top_k,

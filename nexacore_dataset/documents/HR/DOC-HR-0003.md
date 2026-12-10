@@ -9,26 +9,18 @@ author: "Sara Haddad"
 created_at: 2024-02-12
 updated_at: 2024-02-23
 confidentiality: internal
-tags: ["hr", "policy", "corporate", "nexacore", "operations"]
+tags: ["hr", "policy", "remote-work", "superseded", "corporate"]
 related_documents: ["DOC-HR-0007", "DOC-HR-0014"]
 ---
 
 # Remote Work Guidelines
 
-NexaCore Technologies defines the following remote work guidelines as an internal control. The rule applies to staff and contractors at the Casablanca headquarters and at authorized remote locations.
+Effective 12 February 2024, the Remote Work Guidelines allowed eligible NexaCore employees to work remotely for up to three days per week with their manager's approval. Team meetings, client commitments, and onboarding duties could require additional office attendance. Contractors followed their contract terms and were not automatically covered by employee flexibility arrangements.
 
-## Scope and accountability
-This record is an organization-wide NexaCore control and does not belong to a single delivery project.
-No external client identifier is assigned.
-The accountable author is Sara Haddad. Questions should be raised through the HR department's standard service channel and the document owner should update this record when its source of truth changes.
-The author is Sara Haddad (EMP-IDs are maintained in the employee directory).
+Employees were expected to remain reachable from 09:00 to 17:00 Casablanca time, attend required team meetings, and keep their calendar location current. A manager could approve a temporary change to the weekly schedule; recurring exceptions required HR review. Remote work from outside Morocco required advance approval from HR and IT because employment, tax, and data-access requirements could differ by location.
 
-## Operating details
-NexaCore staff must retain supporting records, use approved systems, and avoid copying restricted or confidential information into informal channels. Where an approval is required, the requester provides an identifier, a concise rationale, and a complete impact assessment. Operational owners review exceptions within three business days; urgent cybersecurity or availability matters follow the relevant IT incident process.
-For date-sensitive work, the effective review period is 2024 through 2026. Records created before the latest update remain available for audit but must not override the current approved version. Existing employee, project, client, ticket, or invoice identifiers must be used verbatim to preserve traceability.
+Staff working away from the office had to connect through the NexaCore VPN, use multi-factor authentication, lock screens when unattended, and avoid printing confidential material in shared spaces. Restricted client data could only be accessed from an approved, managed device. A lost device or suspected exposure had to be reported to IT immediately using the incident process.
 
-## Evidence and follow-up
-The record should be reconciled against source systems, meeting notes, or financial evidence before closure. Related NexaCore documents include DOC-HR-0007, DOC-HR-0014. Material changes require confirmation by the responsible manager, and closure evidence is retained according to the confidentiality level marked in the document metadata.
+Managers recorded recurring arrangements in the team roster and reviewed availability and delivery outcomes monthly. Employees who needed an accommodation or a schedule exception contacted HR through people-ops@nexacore.example; the request included the requested dates and manager approval. This guideline is retained as the earlier policy version and should be read with the updated Hybrid Workplace Arrangement in DOC-HR-0011.
 
-## Review and exceptions
-The next review is coordinated during the monthly HR quality meeting. Exceptions are documented with the affected identifier, approval date, owner, remediation date, and expiry. No verbal authorization is considered permanent; all accepted exceptions are summarized in the appropriate report or ticket.
+Sara Haddad (EMP-003), Head of People, owned policy interpretation. The guidelines were superseded for schedule planning by DOC-HR-0011, effective 10 May 2024; this record remains available for audit and does not override the newer arrangement.

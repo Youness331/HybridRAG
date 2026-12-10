@@ -3,32 +3,23 @@ document_id: DOC-IT-0023
 title: "PostgreSQL Incident Report IT-INC-0042"
 department: IT
 document_type: incident_report
-project_id: PRJ-2025-030
-client_id: CLI-006
+project_id: PRJ-2025-021
+client_id: CLI-004
 author: "Anas Fassi"
 created_at: 2024-02-29
 updated_at: 2024-03-11
 confidentiality: confidential
-tags: ["it", "incident_report", "PRJ-2025-030", "CLI-006", "operations"]
+tags: ["it", "incident_report", "IT-INC-0042", "PRJ-2025-021", "postgresql"]
 related_documents: ["DOC-OPE-0120", "DOC-IT-0028", "DOC-IT-0034"]
 ---
 
 # PostgreSQL Incident Report IT-INC-0042
 
-This incident record documents the timeline, technical impact, diagnosis, remediation, and corrective actions for the event.
+On 29 February 2024, IT-INC-0042 recorded elevated PostgreSQL connection failures affecting the MediLink Patient Portal (PRJ-2025-021). The event began at 09:18 Casablanca time after a scheduled reporting job opened connections faster than the application pool could release them. API requests returned intermittent 503 responses for 22 minutes. No patient records were lost or exposed.
 
-## Scope and accountability
-GreenTrade ESG Hub (PRJ-2025-030) has an approved budget of MAD 1,950,000 and is currently active. The planned technology stack includes Python, FastAPI, AWS IAM.
-The associated client is GreenTrade Commodities (CLI-006), operating in Commodities.
-The accountable author is Anas Fassi. Questions should be raised through the IT department's standard service channel and the document owner should update this record when its source of truth changes.
-References in this record include PRJ-2025-030 and CLI-006. Author Anas Fassi may coordinate with the named project or department owner when an item requires escalation.
+## Diagnosis and response
+The on-call engineer confirmed database health but found the application connection pool at its configured limit. The reporting worker had been deployed without a concurrency cap. IT temporarily reduced worker concurrency, drained idle connections, and restored API health at 09:40. Engineering then added a bounded worker queue and a connection-pool saturation alert.
 
-## Operating details
-NexaCore staff must retain supporting records, use approved systems, and avoid copying restricted or confidential information into informal channels. Where an approval is required, the requester provides an identifier, a concise rationale, and a complete impact assessment. Operational owners review exceptions within three business days; urgent cybersecurity or availability matters follow the relevant IT incident process.
-For date-sensitive work, the effective review period is 2024 through 2026. Records created before the latest update remain available for audit but must not override the current approved version. Existing employee, project, client, ticket, or invoice identifiers must be used verbatim to preserve traceability.
+The incident severity was SEV-2 because a client-facing service was degraded but recovered without data loss. Mehdi Alaoui (EMP-004) coordinated IT response; Hanae Idrissi (EMP-009) owned the application fix. The service owner verified successful API and database checks before closure.
 
-## Evidence and follow-up
-The record should be reconciled against source systems, meeting notes, or financial evidence before closure. Related NexaCore documents include DOC-OPE-0120, DOC-IT-0028, DOC-IT-0034. Material changes require confirmation by the responsible manager, and closure evidence is retained according to the confidentiality level marked in the document metadata.
-
-## Review and exceptions
-The next review is coordinated during the monthly IT quality meeting. Exceptions are documented with the affected identifier, approval date, owner, remediation date, and expiry. No verbal authorization is considered permanent; all accepted exceptions are summarized in the appropriate report or ticket.
+Corrective actions were to cap reporting concurrency, alert at 70% pool utilization, and load-test batch traffic before the next release. The incident record references the PostgreSQL data model in DOC-ENG-0046 and follows the incident management procedure in DOC-OPE-0116. IT closed IT-INC-0042 after the alert and load test passed on 11 March 2024.

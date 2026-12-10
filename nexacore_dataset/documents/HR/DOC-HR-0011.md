@@ -9,26 +9,18 @@ author: "Sara Haddad"
 created_at: 2024-05-10
 updated_at: 2024-05-21
 confidentiality: internal
-tags: ["hr", "policy", "corporate", "nexacore", "operations"]
+tags: ["hr", "policy", "hybrid-work", "current", "anchor-days"]
 related_documents: ["DOC-HR-0015", "DOC-IT-0022"]
 ---
 
 # Hybrid Workplace Arrangement
 
-NexaCore Technologies defines the following hybrid workplace arrangement as an internal control. The rule applies to staff and contractors at the Casablanca headquarters and at authorized remote locations.
+Effective 10 May 2024, this policy replaced the Remote Work Guidelines in DOC-HR-0003 for routine weekly scheduling. Eligible employees normally work from the Casablanca office on at least two agreed anchor days per week and may work remotely on the remaining days, up to three remote days. The team manager sets anchor days around delivery needs, client meetings, and collaboration sessions.
 
-## Scope and accountability
-This record is an organization-wide NexaCore control and does not belong to a single delivery project.
-No external client identifier is assigned.
-The accountable author is Sara Haddad. Questions should be raised through the HR department's standard service channel and the document owner should update this record when its source of truth changes.
-The author is Sara Haddad (EMP-IDs are maintained in the employee directory).
+The arrangement is not an entitlement to a fixed weekday schedule. Managers publish a team calendar at the start of each month and may adjust office days for workshops or customer commitments with reasonable notice. New employees attend the office during their onboarding plan. Contractors follow their contract and project access terms unless their agreement explicitly adopts this policy.
 
-## Operating details
-NexaCore staff must retain supporting records, use approved systems, and avoid copying restricted or confidential information into informal channels. Where an approval is required, the requester provides an identifier, a concise rationale, and a complete impact assessment. Operational owners review exceptions within three business days; urgent cybersecurity or availability matters follow the relevant IT incident process.
-For date-sensitive work, the effective review period is 2024 through 2026. Records created before the latest update remain available for audit but must not override the current approved version. Existing employee, project, client, ticket, or invoice identifiers must be used verbatim to preserve traceability.
+Employees remain available from 09:00 to 17:00 Casablanca time unless their approved working hours differ. Remote days require an up-to-date calendar location and attendance at scheduled meetings. Employees working remotely must use a managed device, VPN, and multi-factor authentication, and must follow the IT rules for confidential and restricted information.
 
-## Evidence and follow-up
-The record should be reconciled against source systems, meeting notes, or financial evidence before closure. Related NexaCore documents include DOC-HR-0015, DOC-IT-0022. Material changes require confirmation by the responsible manager, and closure evidence is retained according to the confidentiality level marked in the document metadata.
+An employee requesting more than three remote days in a week, a recurring schedule outside the team calendar, or work from outside Morocco submits dates and rationale to the manager and HR before making arrangements. HR confirms policy eligibility; IT reviews location-dependent access risks when required. Approved exceptions are recorded with an owner and review date. The HR contact is people-ops@nexacore.example.
 
-## Review and exceptions
-The next review is coordinated during the monthly HR quality meeting. Exceptions are documented with the affected identifier, approval date, owner, remediation date, and expiry. No verbal authorization is considered permanent; all accepted exceptions are summarized in the appropriate report or ticket.
+Sara Haddad (EMP-003), Head of People, owns interpretation of this policy. For questions about the earlier flexible-working rules, consult DOC-HR-0003; the newer anchor-day schedule in this document governs routine arrangements from 10 May 2024 onward.

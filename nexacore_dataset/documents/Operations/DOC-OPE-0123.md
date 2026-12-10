@@ -15,20 +15,15 @@ related_documents: ["DOC-HR-0020", "DOC-OPE-0119", "DOC-HR-0004"]
 
 # Project Closure Checklist
 
-This procedure explains how authorized NexaCore personnel must execute project closure checklist consistently, record approvals, and hand work to the responsible owner.
+The Project Manager opens closure after the client accepts the final deliverable or an authorized sponsor approves termination. The closure record must identify the project, client, delivery lead, acceptance date, and approver.
 
-## Scope and accountability
-NexaCare Support Automation (PRJ-2026-005) has an approved budget of MAD 980,000 and is currently planned. The planned technology stack includes LLM, Python, Vector Search.
-No external client identifier is assigned.
-The accountable author is Ines Cherkaoui. Questions should be raised through the Operations department's standard service channel and the document owner should update this record when its source of truth changes.
-References in this record include PRJ-2026-005. Author Ines Cherkaoui may coordinate with the named project or department owner when an item requires escalation.
+## Delivery and acceptance
+- Confirm all contracted deliverables are complete and acceptance evidence is stored with the project record.
+- Transfer operational documentation, support contacts, monitoring ownership, and credentials through approved secure channels.
+- List unresolved defects, risks, change requests, and warranty obligations with named owners and due dates.
+- Remove temporary project access after the delivery lead and service owner confirm the handoff.
 
-## Operating details
-NexaCore staff must retain supporting records, use approved systems, and avoid copying restricted or confidential information into informal channels. Where an approval is required, the requester provides an identifier, a concise rationale, and a complete impact assessment. Operational owners review exceptions within three business days; urgent cybersecurity or availability matters follow the relevant IT incident process.
-For date-sensitive work, the effective review period is 2024 through 2026. Records created before the latest update remain available for audit but must not override the current approved version. Existing employee, project, client, ticket, or invoice identifiers must be used verbatim to preserve traceability.
+## Financial and records closeout
+Finance reconciles approved project budget, purchase orders, supplier invoices, client billing, and remaining commitments. The Project Manager records the final cost variance and explains any difference from the approved baseline. Operations confirms that the project repository contains the signed acceptance, current architecture, release evidence, and lessons learned before archival.
 
-## Evidence and follow-up
-The record should be reconciled against source systems, meeting notes, or financial evidence before closure. Related NexaCore documents include DOC-HR-0020, DOC-OPE-0119, DOC-HR-0004. Material changes require confirmation by the responsible manager, and closure evidence is retained according to the confidentiality level marked in the document metadata.
-
-## Review and exceptions
-The next review is coordinated during the monthly Operations quality meeting. Exceptions are documented with the affected identifier, approval date, owner, remediation date, and expiry. No verbal authorization is considered permanent; all accepted exceptions are summarized in the appropriate report or ticket.
+For PRJ-2026-005 NexaCare Support Automation, no external client is assigned; closure approval therefore comes from the NexaCore project sponsor. Ines Cherkaoui (EMP-007), Head of Delivery, owns this checklist. An incomplete acceptance or financial reconciliation blocks normal closure and must be escalated to the sponsor.

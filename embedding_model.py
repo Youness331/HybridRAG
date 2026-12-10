@@ -2,7 +2,8 @@ from sentence_transformers import SentenceTransformer
 from numpy import float32
 from numpy.typing import NDArray
 
-DEFAULT_MODEL_NAME = "Qwen/Qwen3-Embedding-0.6B"
+DEFAULT_MODEL_NAME = "BAAI/bge-small-en-v1.5"
+QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 
 
 def load_embedding_model(
@@ -23,13 +24,27 @@ def encode_queries(
     model: SentenceTransformer,
     queries: list[str],
     batch_size: int = 32,
+    model_name: str = DEFAULT_MODEL_NAME,
 ) -> NDArray[float32]:
-    """Encode retrieval queries using Qwen's built-in query instruction."""
-    return model.encode(
-        queries,
-        prompt_name="query",
-        batch_size=batch_size,
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=False,
-    )
+    """Encode queries using the retrieval instruction required by the model."""
+    if model_name == DEFAULT_MODEL_NAME:
+        embeddings = model.encode_query(
+            queries,
+            prompt=QUERY_INSTRUCTION,
+            batch_size=batch_size,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+    elif model_name == "Qwen/Qwen3-Embedding-0.6B":
+        embeddings = model.encode(
+            queries,
+            prompt_name="query",
+            batch_size=batch_size,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+    else:
+        raise ValueError(f"No query encoding configuration for model {model_name!r}")
+    return embeddings
