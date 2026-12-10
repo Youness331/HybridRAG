@@ -1,1 +1,3 @@
 datasetBuilder.md
+venv/
+__pycache__/
