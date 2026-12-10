@@ -1,0 +1,50 @@
+[
+  {
+    "client_id": "CLI-001",
+    "name": "Atlas Manufacturing SA",
+    "sector": "Industrial manufacturing",
+    "country": "Morocco"
+  },
+  {
+    "client_id": "CLI-002",
+    "name": "Sahara Logistics Group",
+    "sector": "Transport and logistics",
+    "country": "Morocco"
+  },
+  {
+    "client_id": "CLI-003",
+    "name": "NovaFin Bank",
+    "sector": "Financial services",
+    "country": "Morocco"
+  },
+  {
+    "client_id": "CLI-004",
+    "name": "MediLink Health Network",
+    "sector": "Healthcare",
+    "country": "Morocco"
+  },
+  {
+    "client_id": "CLI-005",
+    "name": "Darna Retail",
+    "sector": "Retail",
+    "country": "Morocco"
+  },
+  {
+    "client_id": "CLI-006",
+    "name": "GreenTrade Commodities",
+    "sector": "Commodities",
+    "country": "France"
+  },
+  {
+    "client_id": "CLI-007",
+    "name": "Rabat Digital Authority",
+    "sector": "Public sector",
+    "country": "Morocco"
+  },
+  {
+    "client_id": "CLI-008",
+    "name": "FinSight Capital",
+    "sector": "Investment management",
+    "country": "United Kingdom"
+  }
+]

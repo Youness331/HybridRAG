@@ -1,0 +1,753 @@
+[
+  {
+    "question_id": "Q-001",
+    "question": "What is the budget for PRJ-2025-014?",
+    "expected_answer": "MAD 3,200,000",
+    "expected_document_ids": [
+      "DOC-HR-0004",
+      "DOC-HR-0014"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-014"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-002",
+    "question": "Which employee leads People or HR operations?",
+    "expected_answer": "EMP-003, Sara Haddad, is Head of People.",
+    "expected_document_ids": [
+      "DOC-HR-0001"
+    ],
+    "required_metadata_filters": [
+      "department=HR"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-003",
+    "question": "What AWS identity service is used for the GreenTrade project?",
+    "expected_answer": "AWS IAM is in the GreenTrade ESG Hub technology stack.",
+    "expected_document_ids": [
+      "DOC-IT-0023",
+      "DOC-IT-0033"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-030"
+    ],
+    "retrieval_type": "hybrid",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-004",
+    "question": "What is the exact invoice identifier?",
+    "expected_answer": "The invoice identifier is INV-2025-0087.",
+    "expected_document_ids": [
+      "DOC-HR-0017",
+      "DOC-FIN-0063"
+    ],
+    "required_metadata_filters": [
+      "document_type=invoice"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-005",
+    "question": "What happened in IT incident IT-INC-0042?",
+    "expected_answer": "A PostgreSQL incident was recorded and requires the documented diagnosis, remediation, and follow-up actions.",
+    "expected_document_ids": [
+      "DOC-IT-0023",
+      "DOC-IT-0025"
+    ],
+    "required_metadata_filters": [
+      "document_type=incident_report"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-006",
+    "question": "How should employees work flexibly away from the office?",
+    "expected_answer": "They should follow the remote work or hybrid workplace arrangements, including approved systems and manager coordination.",
+    "expected_document_ids": [
+      "DOC-HR-0001"
+    ],
+    "required_metadata_filters": [
+      "department=HR"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-007",
+    "question": "What is the delivery status of Darna Retail Replatform?",
+    "expected_answer": "The project is marked at_risk.",
+    "expected_document_ids": [
+      "DOC-HR-0006",
+      "DOC-HR-0016",
+      "DOC-IT-0022"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-026"
+    ],
+    "retrieval_type": "multi_document",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-008",
+    "question": "Which client owns PRJ-2025-021?",
+    "expected_answer": "MediLink Health Network, CLI-004.",
+    "expected_document_ids": [
+      "DOC-IT-0021",
+      "DOC-IT-0031"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-021"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-009",
+    "question": "Which technologies support NovaCloud Migration?",
+    "expected_answer": "AWS, Kubernetes, and Terraform.",
+    "expected_document_ids": [
+      "DOC-HR-0004",
+      "DOC-HR-0014"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-014"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-010",
+    "question": "What does the AWS access policy require?",
+    "expected_answer": "Authorized role-based access, approval records, periodic review, and use of approved access systems.",
+    "expected_document_ids": [
+      "DOC-IT-0021"
+    ],
+    "required_metadata_filters": [
+      "department=IT"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-011",
+    "question": "How much is the Darna project budget?",
+    "expected_answer": "MAD 2,450,000.",
+    "expected_document_ids": [
+      "DOC-HR-0006",
+      "DOC-HR-0016"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-026"
+    ],
+    "retrieval_type": "multi_document",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-012",
+    "question": "Where is NexaCore headquartered?",
+    "expected_answer": "Casablanca, Morocco.",
+    "expected_document_ids": [
+      "DOC-MAN-0095"
+    ],
+    "required_metadata_filters": [
+      "department=Management"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-013",
+    "question": "What is EMP-009's role?",
+    "expected_answer": "Hanae Idrissi is Backend Engineering Lead.",
+    "expected_document_ids": [
+      "DOC-ENG-0041"
+    ],
+    "required_metadata_filters": [
+      "department=Engineering"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-014",
+    "question": "Which project is associated with CLI-003?",
+    "expected_answer": "NovaCloud Migration, PRJ-2025-014.",
+    "expected_document_ids": [
+      "DOC-HR-0004",
+      "DOC-HR-0014"
+    ],
+    "required_metadata_filters": [
+      "client_id=CLI-003"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-015",
+    "question": "What is the old versus updated remote work policy?",
+    "expected_answer": "The current hybrid workplace arrangement supersedes informal practice; the original remote work guideline remains relevant for audit history.",
+    "expected_document_ids": [
+      "DOC-HR-0001",
+      "DOC-HR-0002",
+      "DOC-HR-0003"
+    ],
+    "required_metadata_filters": [
+      "department=HR"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-016",
+    "question": "What is the main database technology in the Medilink stack?",
+    "expected_answer": "PostgreSQL.",
+    "expected_document_ids": [
+      "DOC-IT-0021",
+      "DOC-IT-0031"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-021"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-017",
+    "question": "What financial identifier is linked to project PRJ-2025-014?",
+    "expected_answer": "INV-2025-0087 is the exact invoice identifier in the Finance records.",
+    "expected_document_ids": [
+      "DOC-HR-0004",
+      "DOC-HR-0014",
+      "DOC-IT-0030"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-014"
+    ],
+    "retrieval_type": "hybrid",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-018",
+    "question": "Which date range do date-sensitive records cover?",
+    "expected_answer": "2024 through 2026.",
+    "expected_document_ids": [
+      "DOC-OPE-0113"
+    ],
+    "required_metadata_filters": [
+      "department=Operations"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-019",
+    "question": "What is the status of PRJ-2026-008?",
+    "expected_answer": "Planned.",
+    "expected_document_ids": [
+      "DOC-IT-0027",
+      "DOC-IT-0037"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2026-008"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-020",
+    "question": "How are project exceptions escalated?",
+    "expected_answer": "They are recorded with an identifier, approval date, owner, remediation date, and expiry, then confirmed by the responsible manager.",
+    "expected_document_ids": [
+      "DOC-HR-0001",
+      "DOC-HR-0004"
+    ],
+    "required_metadata_filters": [
+      "document_type=procedure"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-021",
+    "question": "Which department owns AWS access management?",
+    "expected_answer": "IT.",
+    "expected_document_ids": [
+      "DOC-IT-0021"
+    ],
+    "required_metadata_filters": [
+      "department=IT"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-022",
+    "question": "What is the contract owner for MediLink?",
+    "expected_answer": "The Sales department records the commercial agreement; the exact author varies by contract record.",
+    "expected_document_ids": [
+      "DOC-IT-0021",
+      "DOC-IT-0031"
+    ],
+    "required_metadata_filters": [
+      "client_id=CLI-004"
+    ],
+    "retrieval_type": "multi_document",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-023",
+    "question": "What should be done after a database alert?",
+    "expected_answer": "Diagnose impact, use the incident process, preserve evidence, remediate, and document corrective actions.",
+    "expected_document_ids": [
+      "DOC-IT-0023",
+      "DOC-IT-0025"
+    ],
+    "required_metadata_filters": [
+      "document_type=incident_report"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-024",
+    "question": "Who manages IT Operations?",
+    "expected_answer": "Mehdi Alaoui, EMP-004.",
+    "expected_document_ids": [
+      "DOC-IT-0021"
+    ],
+    "required_metadata_filters": [
+      "department=IT"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-025",
+    "question": "What is the budget of PRJ-2025-030?",
+    "expected_answer": "MAD 1,950,000.",
+    "expected_document_ids": [
+      "DOC-IT-0023",
+      "DOC-IT-0033"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-030"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-026",
+    "question": "What is the purpose of release checklists?",
+    "expected_answer": "To verify readiness, approvals, deployment evidence, and follow-up before a release is closed.",
+    "expected_document_ids": [
+      "DOC-HR-0001",
+      "DOC-HR-0004"
+    ],
+    "required_metadata_filters": [
+      "document_type=procedure"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-027",
+    "question": "Which project is planned for FinSight Capital?",
+    "expected_answer": "PRJ-2026-002, FinSight Treasury Suite.",
+    "expected_document_ids": [
+      "DOC-IT-0025",
+      "DOC-IT-0035"
+    ],
+    "required_metadata_filters": [
+      "client_id=CLI-008"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-028",
+    "question": "What is the confidentiality of invoices?",
+    "expected_answer": "Restricted.",
+    "expected_document_ids": [
+      "DOC-HR-0017",
+      "DOC-FIN-0063"
+    ],
+    "required_metadata_filters": [
+      "document_type=invoice"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-029",
+    "question": "Can a policy created before the latest update override it?",
+    "expected_answer": "No. Older records remain for audit but do not override the current approved version.",
+    "expected_document_ids": [
+      "DOC-HR-0001",
+      "DOC-HR-0002",
+      "DOC-HR-0003"
+    ],
+    "required_metadata_filters": [
+      "department=HR"
+    ],
+    "retrieval_type": "hybrid",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-030",
+    "question": "What technology supports Saharan analytics?",
+    "expected_answer": "Python, AWS, and Kafka.",
+    "expected_document_ids": [
+      "DOC-IT-0029",
+      "DOC-IT-0039"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2024-011"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-031",
+    "question": "What is the NovaCloud budget and delivery status?",
+    "expected_answer": "Its budget is MAD 3,200,000 and it is active.",
+    "expected_document_ids": [
+      "DOC-HR-0004",
+      "DOC-HR-0014"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-014"
+    ],
+    "retrieval_type": "multi_document",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-032",
+    "question": "How are employee IDs formatted?",
+    "expected_answer": "EMP followed by a three-digit suffix, for example EMP-001.",
+    "expected_document_ids": [
+      "DOC-HR-0001"
+    ],
+    "required_metadata_filters": [
+      "department=HR"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-033",
+    "question": "Which client is CLI-006?",
+    "expected_answer": "GreenTrade Commodities.",
+    "expected_document_ids": [
+      "DOC-IT-0023",
+      "DOC-IT-0033"
+    ],
+    "required_metadata_filters": [
+      "client_id=CLI-006"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-034",
+    "question": "What review process applies to technical exceptions?",
+    "expected_answer": "Exceptions are assigned an owner and expiry, reviewed by management or the responsible technical owner, and retained as evidence.",
+    "expected_document_ids": [
+      "DOC-HR-0006",
+      "DOC-IT-0022"
+    ],
+    "required_metadata_filters": [
+      "document_type=technical_documentation"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-035",
+    "question": "What should the project closure checklist verify?",
+    "expected_answer": "Source reconciliation, approval evidence, deliverables, acceptance, open risks, and retained closure records.",
+    "expected_document_ids": [
+      "DOC-HR-0001",
+      "DOC-HR-0004"
+    ],
+    "required_metadata_filters": [
+      "document_type=procedure"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-036",
+    "question": "Which project uses Kafka and Elasticsearch?",
+    "expected_answer": "Rabat City Data Exchange, PRJ-2025-033.",
+    "expected_document_ids": [
+      "DOC-HR-0008",
+      "DOC-HR-0018"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-033"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-037",
+    "question": "What is the status of the Atlas ERP project?",
+    "expected_answer": "Completed.",
+    "expected_document_ids": [
+      "DOC-HR-0002",
+      "DOC-HR-0012"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2024-007"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-038",
+    "question": "How are cybersecurity incidents escalated?",
+    "expected_answer": "Through the IT incident procedure, with evidence preservation, diagnosis, remediation, and follow-up recorded.",
+    "expected_document_ids": [
+      "DOC-IT-0023",
+      "DOC-IT-0025"
+    ],
+    "required_metadata_filters": [
+      "document_type=incident_report"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-039",
+    "question": "What is EMP-005's title?",
+    "expected_answer": "Leila Amrani is Finance Director.",
+    "expected_document_ids": [
+      "DOC-FIN-0061"
+    ],
+    "required_metadata_filters": [
+      "department=Finance"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-040",
+    "question": "Which two documents should answer Darna budget and delivery risk?",
+    "expected_answer": "The Finance budget/forecast record and the Operations or Management recovery/delivery record.",
+    "expected_document_ids": [
+      "DOC-HR-0006",
+      "DOC-HR-0016",
+      "DOC-IT-0022"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-026"
+    ],
+    "retrieval_type": "multi_document",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-041",
+    "question": "What document type is the executive steering committee record?",
+    "expected_answer": "meeting_minutes.",
+    "expected_document_ids": [
+      "DOC-MAN-0095"
+    ],
+    "required_metadata_filters": [
+      "department=Management"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-042",
+    "question": "What is the purpose of the IAM role catalogue?",
+    "expected_answer": "To define approved AWS role identities and their expected access purpose for controlled administration.",
+    "expected_document_ids": [
+      "DOC-IT-0021"
+    ],
+    "required_metadata_filters": [
+      "department=IT"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-043",
+    "question": "What is the exact support channel for remote-work exceptions?",
+    "expected_answer": "The HR department's standard service channel.",
+    "expected_document_ids": [
+      "DOC-HR-0001"
+    ],
+    "required_metadata_filters": [
+      "department=HR"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-044",
+    "question": "Which project has no external client identifier?",
+    "expected_answer": "NexaCare Support Automation, PRJ-2026-005.",
+    "expected_document_ids": [
+      "DOC-HR-0010",
+      "DOC-HR-0020"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2026-005"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-045",
+    "question": "What is the Medilink project budget?",
+    "expected_answer": "MAD 2,850,000.",
+    "expected_document_ids": [
+      "DOC-IT-0021",
+      "DOC-IT-0031"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-021"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-046",
+    "question": "How does NexaCore handle urgent availability issues?",
+    "expected_answer": "Urgent matters follow the IT incident process and are escalated promptly instead of waiting for routine reviews.",
+    "expected_document_ids": [
+      "DOC-IT-0023",
+      "DOC-IT-0025"
+    ],
+    "required_metadata_filters": [
+      "document_type=incident_report"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "Q-047",
+    "question": "What answer is available for the 2032 diversity budget?",
+    "expected_answer": "There is no 2032 diversity budget in the available 2024-2026 NexaCore records.",
+    "expected_document_ids": [
+      "DOC-HR-0007",
+      "DOC-HR-0008"
+    ],
+    "required_metadata_filters": [
+      "created_at:2024-2026"
+    ],
+    "retrieval_type": "hybrid",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-048",
+    "question": "What is the status of GreenTrade ESG Hub?",
+    "expected_answer": "Active.",
+    "expected_document_ids": [
+      "DOC-IT-0023",
+      "DOC-IT-0033"
+    ],
+    "required_metadata_filters": [
+      "project_id=PRJ-2025-030"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-049",
+    "question": "How is a contractor added to remote work records?",
+    "expected_answer": "The contractor follows authorized workplace arrangements and approved systems, but no specific contractor enrollment record is provided.",
+    "expected_document_ids": [
+      "DOC-HR-0001",
+      "DOC-HR-0002",
+      "DOC-HR-0003"
+    ],
+    "required_metadata_filters": [
+      "department=HR"
+    ],
+    "retrieval_type": "multi_document",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-050",
+    "question": "Who is the CTO?",
+    "expected_answer": "Youssef Benali, EMP-002.",
+    "expected_document_ids": [
+      "DOC-MAN-0095"
+    ],
+    "required_metadata_filters": [
+      "department=Management"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "Q-051",
+    "question": "What is the exact document identifier format in the dataset?",
+    "expected_answer": "DOC-[department prefix]-[four-digit serial], for example DOC-IT-0042.",
+    "expected_document_ids": [
+      "DOC-IT-0021",
+      "DOC-IT-0022",
+      "DOC-IT-0023"
+    ],
+    "required_metadata_filters": [
+      "department=IT"
+    ],
+    "retrieval_type": "keyword",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-052",
+    "question": "What is the RAG dataset's source of truth for project budgets?",
+    "expected_answer": "The Finance and project reference records, cross-checked against project identifiers and related delivery documents.",
+    "expected_document_ids": [
+      "DOC-FIN-0061",
+      "DOC-FIN-0062",
+      "DOC-FIN-0063"
+    ],
+    "required_metadata_filters": [
+      "department=Finance"
+    ],
+    "retrieval_type": "semantic",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-053",
+    "question": "Which employee should approve an engineering exception?",
+    "expected_answer": "A responsible Engineering manager, such as the CTO Youssef Benali or a designated project owner; the exact record owner depends on the document.",
+    "expected_document_ids": [
+      "DOC-ENG-0041",
+      "DOC-ENG-0042",
+      "DOC-ENG-0043"
+    ],
+    "required_metadata_filters": [
+      "department=Engineering"
+    ],
+    "retrieval_type": "multi_document",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "Q-054",
+    "question": "What was the AWS cost issue in 2023?",
+    "expected_answer": "No 2023 AWS cost record is available; source records cover 2024 through 2026.",
+    "expected_document_ids": [
+      "DOC-HR-0004",
+      "DOC-HR-0005"
+    ],
+    "required_metadata_filters": [
+      "date:2023"
+    ],
+    "retrieval_type": "metadata_filtered",
+    "difficulty": "hard"
+  }
+]

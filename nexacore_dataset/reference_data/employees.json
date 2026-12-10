@@ -1,0 +1,86 @@
+[
+  {
+    "employee_id": "EMP-001",
+    "name": "Nadia El Mansouri",
+    "title": "Chief Executive Officer",
+    "department": "Management"
+  },
+  {
+    "employee_id": "EMP-002",
+    "name": "Youssef Benali",
+    "title": "Chief Technology Officer",
+    "department": "Engineering"
+  },
+  {
+    "employee_id": "EMP-003",
+    "name": "Sara Haddad",
+    "title": "Head of People",
+    "department": "HR"
+  },
+  {
+    "employee_id": "EMP-004",
+    "name": "Mehdi Alaoui",
+    "title": "IT Operations Manager",
+    "department": "IT"
+  },
+  {
+    "employee_id": "EMP-005",
+    "name": "Leila Amrani",
+    "title": "Finance Director",
+    "department": "Finance"
+  },
+  {
+    "employee_id": "EMP-006",
+    "name": "Omar Kadiri",
+    "title": "Sales Director",
+    "department": "Sales"
+  },
+  {
+    "employee_id": "EMP-007",
+    "name": "Ines Cherkaoui",
+    "title": "Head of Delivery",
+    "department": "Operations"
+  },
+  {
+    "employee_id": "EMP-008",
+    "name": "Samir Tazi",
+    "title": "Principal Cloud Engineer",
+    "department": "Engineering"
+  },
+  {
+    "employee_id": "EMP-009",
+    "name": "Hanae Idrissi",
+    "title": "Backend Engineering Lead",
+    "department": "Engineering"
+  },
+  {
+    "employee_id": "EMP-010",
+    "name": "Karim Ouazzani",
+    "title": "Senior DevOps Engineer",
+    "department": "IT"
+  },
+  {
+    "employee_id": "EMP-011",
+    "name": "Amina Bouzid",
+    "title": "Account Executive",
+    "department": "Sales"
+  },
+  {
+    "employee_id": "EMP-012",
+    "name": "Rachid Naciri",
+    "title": "Financial Analyst",
+    "department": "Finance"
+  },
+  {
+    "employee_id": "EMP-013",
+    "name": "Zineb Lahlou",
+    "title": "Project Manager",
+    "department": "Operations"
+  },
+  {
+    "employee_id": "EMP-014",
+    "name": "Anas Fassi",
+    "title": "Security Analyst",
+    "department": "IT"
+  }
+]

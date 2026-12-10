@@ -1,0 +1,82 @@
+[
+  {
+    "project_id": "PRJ-2024-007",
+    "name": "Atlas ERP Modernization",
+    "client_id": "CLI-001",
+    "budget_mad": 2100000,
+    "status": "completed",
+    "technology": "Java, PostgreSQL, Docker"
+  },
+  {
+    "project_id": "PRJ-2024-011",
+    "name": "Sahara Analytics Platform",
+    "client_id": "CLI-002",
+    "budget_mad": 1750000,
+    "status": "completed",
+    "technology": "Python, AWS, Kafka"
+  },
+  {
+    "project_id": "PRJ-2025-014",
+    "name": "NovaCloud Migration",
+    "client_id": "CLI-003",
+    "budget_mad": 3200000,
+    "status": "active",
+    "technology": "AWS, Kubernetes, Terraform"
+  },
+  {
+    "project_id": "PRJ-2025-021",
+    "name": "MediLink Patient Portal",
+    "client_id": "CLI-004",
+    "budget_mad": 2850000,
+    "status": "active",
+    "technology": "React, Node.js, PostgreSQL"
+  },
+  {
+    "project_id": "PRJ-2025-026",
+    "name": "Darna Retail Replatform",
+    "client_id": "CLI-005",
+    "budget_mad": 2450000,
+    "status": "at_risk",
+    "technology": "JavaScript, Azure, Redis"
+  },
+  {
+    "project_id": "PRJ-2025-030",
+    "name": "GreenTrade ESG Hub",
+    "client_id": "CLI-006",
+    "budget_mad": 1950000,
+    "status": "active",
+    "technology": "Python, FastAPI, AWS IAM"
+  },
+  {
+    "project_id": "PRJ-2025-033",
+    "name": "Rabat City Data Exchange",
+    "client_id": "CLI-007",
+    "budget_mad": 4100000,
+    "status": "active",
+    "technology": "Kafka, Kubernetes, Elasticsearch"
+  },
+  {
+    "project_id": "PRJ-2026-002",
+    "name": "FinSight Treasury Suite",
+    "client_id": "CLI-008",
+    "budget_mad": 3600000,
+    "status": "planned",
+    "technology": "Java, PostgreSQL, Docker"
+  },
+  {
+    "project_id": "PRJ-2026-005",
+    "name": "NexaCare Support Automation",
+    "client_id": null,
+    "budget_mad": 980000,
+    "status": "planned",
+    "technology": "LLM, Python, Vector Search"
+  },
+  {
+    "project_id": "PRJ-2026-008",
+    "name": "Maritime Logistics Control Tower",
+    "client_id": "CLI-002",
+    "budget_mad": 3300000,
+    "status": "planned",
+    "technology": "Go, Kubernetes, Kafka"
+  }
+]
